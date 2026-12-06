@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-**Ray.so (SolidStart Edition)** is a full port and refactor of Raycast's popular [ray.so](https://ray.so) code snippet image generator. The original application was built with **Next.js 16 (App Router) and React 19**. This repository (`rayCode`) is a rewrite into a modern **SolidStart 2.0 and Solid.js 1.9** application.
+**Ray.so (SolidStart Edition)** is a full port and refactor of Raycast's popular [ray.so](https://ray.so) code snippet image generator. The original application was built with **Next.js 16 (App Router) and React 19**. This repository (`rayCode`) is a rewrite into a modern **Solid 2.0** application.
 
 The application allows developers to:
 
@@ -232,4 +232,5 @@ The SolidStart refactoring was verified through:
 3. **API Endpoints**: `/api/config` and `/api/shorten-url` tested and operating as expected.
 4. **Partner Frame Visual Integrity**: All 19 partner frame layouts, backgrounds, SVGs, and syntax palettes verified.
 
-[!Note] To ensure your changes get deployed make commit with message like "[Deploy] ..." rest all commits get pushed on github but no deployments will be made.
+> [!NOTE]
+> To ensure your changes get deployed make commit with message like "[Deploy] ..." rest all commits get pushed on github but no deployments will be made.
