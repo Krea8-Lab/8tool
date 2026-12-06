@@ -1,4 +1,4 @@
-import { createSignal, createEffect, onMount, onCleanup } from "solid-js";
+import { createSignal, createEffect, onSettled } from "solid-js";
 import { paddingOption, showBackgroundAtom } from "~/apps/code/store";
 import { exportSize } from "~/apps/code/store/image";
 import { themeDarkModeAtom } from "~/apps/code/store/themes";
@@ -64,7 +64,7 @@ function FirecrawlFrameCanvas(props: {
     drawStar(w - i, h - i);
   };
 
-  onMount(() => {
+  onSettled(() => {
     if (!overlayRef) return;
     const measure = () => {
       if (!overlayRef) return;
@@ -77,35 +77,42 @@ function FirecrawlFrameCanvas(props: {
     ro.observe(overlayRef);
     measure();
     const fallback = setTimeout(measure, 100);
-    onCleanup(() => {
+    return () => {
       clearTimeout(fallback);
       ro.disconnect();
-    });
+    };
   });
 
-  createEffect(() => {
-    const canvas = canvasRef;
-    const s = size();
-    if (!canvas || s.width === 0 || s.height === 0) return;
-    const displayDpr = Math.min(
-      2,
-      typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
-    );
-    const dpr = Math.max(displayDpr, props.exportPixelRatio || 2);
-    canvas.width = s.width * dpr;
-    canvas.height = s.height * dpr;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
-    draw(ctx, s.width, s.height, props.gridColor);
-  });
+  createEffect(
+    () => ({
+      s: size(),
+      exportPixelRatio: props.exportPixelRatio,
+      gridColor: props.gridColor,
+      padding: props.padding,
+    }),
+    ({ s, exportPixelRatio }) => {
+      const canvas = canvasRef;
+      if (!canvas || s.width === 0 || s.height === 0) return;
+      const displayDpr = Math.min(
+        2,
+        typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,
+      );
+      const dpr = Math.max(displayDpr, exportPixelRatio || 2);
+      canvas.width = s.width * dpr;
+      canvas.height = s.height * dpr;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.scale(dpr, dpr);
+      draw(ctx, s.width, s.height, props.gridColor);
+    },
+  );
 
   return (
     <div ref={overlayRef} class={styles.frameOverlay} data-grid>
       <canvas
         ref={canvasRef}
         style={{ display: "block", width: "100%", height: "100%" }}
-        aria-hidden
+        aria-hidden="true"
       />
     </div>
   );

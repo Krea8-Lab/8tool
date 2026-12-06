@@ -1,9 +1,9 @@
-import { MetaProvider, Title, Meta, Link } from "@solidjs/meta";
-import { Router } from "@solidjs/router";
-import { FileRoutes } from "@solidjs/start/router";
-import { Suspense } from "solid-js";
+import { Title, Meta, Link } from "@solidjs/meta";
+import { Loading } from "solid-js";
 import { Navigation } from "~/components/navigation";
 import { Toaster } from "~/components/toast";
+
+import { Router } from "./router";
 
 import "./index.css";
 
@@ -14,9 +14,9 @@ const SITE_DESCRIPTION = "Create beautiful images of your code";
 
 export default function App() {
   return (
-    <Router
-      root={(props) => (
-        <MetaProvider>
+    <Router>
+      {(props) => (
+        <>
           <Title>{SITE_TITLE}</Title>
           <Meta name="description" content={SITE_DESCRIPTION} />
           <Meta name="theme-color" content="#181818" />
@@ -51,14 +51,12 @@ export default function App() {
           <div class="isolate h-full min-h-screen bg-background text-foreground">
             <Navigation />
             <main class="flex min-h-full flex-col pt-[50px]">
-              <Suspense>{props.children}</Suspense>
+              <Loading>{props.children}</Loading>
             </main>
             <Toaster />
           </div>
-        </MetaProvider>
+        </>
       )}
-    >
-      <FileRoutes />
     </Router>
   );
 }

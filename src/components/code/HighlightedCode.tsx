@@ -19,74 +19,78 @@ export const HighlightedCode = (props: HighlightedCodeProps) => {
   const [highlightedHtml, setHighlightedHtml] = createSignal("");
   let lastRunId = 0;
 
-  createEffect(() => {
-    const code = props.code;
-    const selectedLanguage = props.selectedLanguage;
-    const hl = highlighterAtom();
-    const hlLines = highlightedLinesAtom();
-    const isDark = themeDarkModeAtom();
-    const currentTheme = themeAtom();
-    const themeName =
-      currentTheme.id === "tailwind"
-        ? isDark
-          ? "tailwind-dark"
-          : "tailwind-light"
-        : "css-variables";
+  createEffect(
+    () => ({
+      code: props.code,
+      selectedLanguage: props.selectedLanguage,
+      hl: highlighterAtom(),
+      hlLines: highlightedLinesAtom(),
+      isDark: themeDarkModeAtom(),
+      currentTheme: themeAtom(),
+    }),
+    ({ code, selectedLanguage, hl, hlLines, isDark, currentTheme }) => {
+      const themeName =
+        currentTheme.id === "tailwind"
+          ? isDark
+            ? "tailwind-dark"
+            : "tailwind-light"
+          : "css-variables";
 
-    const runId = ++lastRunId;
+      const runId = ++lastRunId;
 
-    if (!hl || !selectedLanguage || selectedLanguage === LANGUAGES.plaintext) {
-      setHighlightedHtml(escapeHtml(code));
-      return;
-    }
+      if (!hl || !selectedLanguage || selectedLanguage === LANGUAGES.plaintext) {
+        setHighlightedHtml(escapeHtml(code));
+        return;
+      }
 
-    void (async () => {
-      try {
-        const loadedLanguages = hl.getLoadedLanguages() || [];
-        const langName = selectedLanguage.name.toLowerCase();
-        const hasLoadedLanguage = loadedLanguages.includes(langName);
+      void (async () => {
+        try {
+          const loadedLanguages = hl.getLoadedLanguages() || [];
+          const langName = selectedLanguage.name.toLowerCase();
+          const hasLoadedLanguage = loadedLanguages.includes(langName);
 
-        if (!hasLoadedLanguage && selectedLanguage.src) {
-          setLoadingLanguage(true);
-          try {
-            const raw = await selectedLanguage.src();
-            await hl.loadLanguage(raw.default || raw);
-          } finally {
-            setLoadingLanguage(false);
+          if (!hasLoadedLanguage && selectedLanguage.src) {
+            setLoadingLanguage(true);
+            try {
+              const raw = await selectedLanguage.src();
+              await hl.loadLanguage(raw.default || raw);
+            } finally {
+              setLoadingLanguage(false);
+            }
+          }
+
+          let lang = langName;
+          if (lang === "typescript") {
+            lang = "tsx";
+          }
+
+          const html = hl.codeToHtml(code, {
+            lang: lang,
+            theme: themeName,
+            transformers: [
+              {
+                line(node, line) {
+                  node.properties["data-line"] = line;
+                  if (hlLines.includes(line)) {
+                    this.addClassToHast(node, "highlighted-line");
+                  }
+                },
+              },
+            ],
+          });
+
+          if (runId === lastRunId) {
+            setHighlightedHtml(html);
+          }
+        } catch (e) {
+          console.error("Error highlighting code", e);
+          if (runId === lastRunId) {
+            setHighlightedHtml(escapeHtml(code));
           }
         }
-
-        let lang = langName;
-        if (lang === "typescript") {
-          lang = "tsx";
-        }
-
-        const html = hl.codeToHtml(code, {
-          lang: lang,
-          theme: themeName,
-          transformers: [
-            {
-              line(node, line) {
-                node.properties["data-line"] = line;
-                if (hlLines.includes(line)) {
-                  this.addClassToHast(node, "highlighted-line");
-                }
-              },
-            },
-          ],
-        });
-
-        if (runId === lastRunId) {
-          setHighlightedHtml(html);
-        }
-      } catch (e) {
-        console.error("Error highlighting code", e);
-        if (runId === lastRunId) {
-          setHighlightedHtml(escapeHtml(code));
-        }
-      }
-    })();
-  });
+      })();
+    },
+  );
 
   return (
     <div

@@ -1,5 +1,5 @@
-import { createSignal, onMount, onCleanup, createMemo, JSX } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { dynamic, type JSX } from "@solidjs/web";
+import { createSignal, onSettled, createMemo } from "solid-js";
 import { setHighlightedLines } from "~/apps/code/store";
 import { code, setCode, isCodeExample, selectedLanguage } from "~/apps/code/store/code";
 import { triggerFlash } from "~/apps/code/store/flash";
@@ -118,6 +118,8 @@ const fontMap: Record<string, string> = {
   "google-sans-code": styles.googleSans,
 };
 
+const RabbitIcon = dynamic(() => THEMES.rabbit.icon, { static: true });
+
 export const Editor = () => {
   let textareaRef: HTMLTextAreaElement | undefined;
   const [isHighlightingLines, setIsHighlightingLines] = createSignal(false);
@@ -170,9 +172,7 @@ export const Editor = () => {
         message: "Evil Rabbit Theme Unlocked",
         variant: "unlock",
         timeout: 2000,
-        icon: THEMES.rabbit.icon ? (
-          <Dynamic component={THEMES.rabbit.icon} style={{ color: "black" }} />
-        ) : undefined,
+        icon: THEMES.rabbit.icon ? <RabbitIcon style={{ color: "black" }} /> : undefined,
       });
     }
 
@@ -187,7 +187,7 @@ export const Editor = () => {
     }
   };
 
-  onMount(() => {
+  onSettled(() => {
     const clickListener = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
       const lineEl = target.closest("[data-line]") as HTMLElement;
@@ -216,11 +216,11 @@ export const Editor = () => {
     document.addEventListener("keydown", keydownListener);
     document.addEventListener("keyup", keyupListener);
 
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("click", clickListener);
       document.removeEventListener("keydown", keydownListener);
       document.removeEventListener("keyup", keyupListener);
-    });
+    };
   });
 
   const fontClass = () => {
@@ -248,11 +248,11 @@ export const Editor = () => {
     >
       <textarea
         rows={1}
-        tabIndex={-1}
+        tabindex={-1}
         autocomplete="off"
         autocorrect="off"
-        spellcheck={false}
-        autoCapitalize="off"
+        spellcheck="false"
+        autocapitalize="off"
         ref={textareaRef}
         class={styles.textarea}
         value={code()}

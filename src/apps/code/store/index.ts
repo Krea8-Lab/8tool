@@ -1,7 +1,7 @@
+import { isServer } from "@solidjs/web";
 import { Base64 } from "js-base64";
 import type { Highlighter } from "shiki";
-import { createSignal, createEffect } from "solid-js";
-import { isServer } from "solid-js/web";
+import { createSignal, createEffect, onSettled } from "solid-js";
 
 import { LANGUAGES } from "../util/languages";
 import {
@@ -166,31 +166,44 @@ export function syncToHash() {
 }
 
 export function initHashSync() {
-  if (isServer) return;
-  readFromHash();
-  isInitialized = true;
-
-  window.addEventListener("hashchange", () => {
+  onSettled(() => {
+    if (isServer) return;
     readFromHash();
+    isInitialized = true;
+
+    const handleHashChange = () => {
+      readFromHash();
+    };
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      isInitialized = false;
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   });
 
-  createEffect(() => {
-    // Track all hash-relevant signals
-    themeId();
-    showBackground();
-    darkMode();
-    showLineNumbers();
-    paddingOption();
-    fileName();
-    subtitle();
-    fontOption();
-    userInputtedLanguage();
-    highlightedLines();
-    windowWidth();
-    code();
-
-    syncToHash();
-  });
+  createEffect(
+    () => {
+      if (isServer) return;
+      // Track all hash-relevant signals
+      themeId();
+      showBackground();
+      darkMode();
+      showLineNumbers();
+      paddingOption();
+      fileName();
+      subtitle();
+      fontOption();
+      userInputtedLanguage();
+      highlightedLines();
+      windowWidth();
+      code();
+    },
+    () => {
+      if (isServer) return;
+      syncToHash();
+    },
+  );
 }
 
 // Export compatibility atoms/signals

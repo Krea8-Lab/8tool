@@ -1,7 +1,7 @@
+import { Portal, type JSX } from "@solidjs/web";
 import { normalizeProps, useMachine } from "@zag-js/solid";
 import * as zagToast from "@zag-js/toast";
-import { createMemo, createUniqueId, For, Show, JSX } from "solid-js";
-import { Portal } from "solid-js/web";
+import { createMemo, createUniqueId, For, Show } from "solid-js";
 import { cn } from "~/utils/cn";
 
 import { MultiplyIcon } from "./icons";

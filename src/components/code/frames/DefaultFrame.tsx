@@ -41,8 +41,8 @@ const DefaultFrame = () => {
               type="text"
               value={fileNameAtom()}
               onInput={(event) => setFileName(event.currentTarget.value)}
-              spellcheck={false}
-              tabIndex={-1}
+              spellcheck="false"
+              tabindex={-1}
             />
             {fileNameAtom().length === 0 ? <span data-ignore-in-export>Untitled-1</span> : null}
           </div>

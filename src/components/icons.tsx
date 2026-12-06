@@ -1,4 +1,4 @@
-import type { ComponentProps } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
 
 export function Krea8LogoIcon(props: ComponentProps<"svg">) {
   return (
@@ -206,6 +206,27 @@ export function ChevronRightIcon(props: ComponentProps<"svg">) {
         stroke-linejoin="round"
         stroke-width="1.5"
         d="M5.75 3.75 10.25 8l-4.5 4.25"
+      />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon(props: ComponentProps<"svg">) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      width="16"
+      height="16"
+      {...props}
+    >
+      <path
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+        d="M10.25 3.75 5.75 8l4.5 4.25"
       />
     </svg>
   );

@@ -8,12 +8,14 @@ import styles from "./FlashMessage.module.css";
 export const FlashMessage = () => {
   const [, toggle] = useAudio("unlock.mp3");
 
-  createEffect(() => {
-    const msg = flashMessage();
-    if (msg?.variant === "unlock" && flashShown()) {
-      toggle();
-    }
-  });
+  createEffect(
+    () => ({ msg: flashMessage(), shown: flashShown() }),
+    ({ msg, shown }) => {
+      if (msg?.variant === "unlock" && shown) {
+        toggle();
+      }
+    },
+  );
 
   return (
     <Show when={flashShown()}>

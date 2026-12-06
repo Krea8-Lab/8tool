@@ -1,10 +1,10 @@
-import { ParentComponent, createUniqueId, onMount } from "solid-js";
+import { ParentComponent, createUniqueId, onSettled } from "solid-js";
 
 export const UniqueSvg: ParentComponent<{ class?: string; className?: string }> = (props) => {
   let ref: HTMLSpanElement | undefined;
   const id = createUniqueId();
 
-  onMount(() => {
+  onSettled(() => {
     if (!ref) return;
     const svg = ref.querySelector("svg");
     if (!svg) return;

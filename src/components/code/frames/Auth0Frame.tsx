@@ -18,8 +18,8 @@ import sharedStyles from "./DefaultFrame.module.css";
 const Auth0Frame = () => {
   const isSafari = useIsSafari();
 
-  const subtitleFallback = selectedLanguageAtom()?.name ?? "Plain Text";
-  const subtitleDisplayValue = subtitleAtom() || subtitleFallback;
+  const subtitleFallback = () => selectedLanguageAtom()?.name ?? "Plain Text";
+  const subtitleDisplayValue = () => subtitleAtom() || subtitleFallback();
 
   return (
     <div
@@ -55,14 +55,14 @@ const Auth0Frame = () => {
               type="text"
               value={fileNameAtom()}
               onInput={(event) => setFileName(event.currentTarget.value)}
-              spellcheck={false}
-              tabIndex={-1}
+              spellcheck="false"
+              tabindex={-1}
               size={1}
             />
             {fileNameAtom().length === 0 ? <span data-ignore-in-export>Untitled</span> : null}
           </div>
-          <div class={styles.runtime} data-value={subtitleDisplayValue}>
-            <span>{subtitleFallback}</span>
+          <div class={styles.runtime} data-value={subtitleDisplayValue()}>
+            <span>{subtitleFallback()}</span>
           </div>
         </div>
 

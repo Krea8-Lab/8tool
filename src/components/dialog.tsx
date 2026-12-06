@@ -1,15 +1,7 @@
+import { Portal, type JSX } from "@solidjs/web";
 import * as dialog from "@zag-js/dialog";
 import { normalizeProps, useMachine } from "@zag-js/solid";
-import {
-  createMemo,
-  createUniqueId,
-  Show,
-  createContext,
-  useContext,
-  JSX,
-  ParentProps,
-} from "solid-js";
-import { Portal } from "solid-js/web";
+import { createMemo, createUniqueId, Show, createContext, useContext, ParentProps } from "solid-js";
 import { MultiplyIcon } from "~/components/icons";
 import { cn } from "~/utils/cn";
 
@@ -35,7 +27,7 @@ export function Dialog(props: {
 
   const api = createMemo(() => dialog.connect(service, normalizeProps));
 
-  return <DialogContext.Provider value={{ api }}>{props.children}</DialogContext.Provider>;
+  return <DialogContext value={{ api }}>{props.children}</DialogContext>;
 }
 
 export function DialogTrigger(props: { children: JSX.Element; asChild?: boolean; class?: string }) {

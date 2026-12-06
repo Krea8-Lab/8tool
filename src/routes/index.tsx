@@ -1,6 +1,6 @@
 import { Title, Meta } from "@solidjs/meta";
 import type { Highlighter } from "shiki";
-import { onMount, Show, createSignal } from "solid-js";
+import { onSettled, Show, createSignal } from "solid-js";
 import tailwindDark from "~/apps/code/assets/tailwind/dark.json";
 import tailwindLight from "~/apps/code/assets/tailwind/light.json";
 import { highlighterAtom, setHighlighter, initHashSync } from "~/apps/code/store";
@@ -17,30 +17,32 @@ import styles from "~/components/code/code.module.css";
 
 export default function Home() {
   const [mounted, setMounted] = createSignal(false);
+  initHashSync();
 
-  onMount(async () => {
-    initHashSync();
+  onSettled(() => {
     setMounted(true);
 
-    try {
-      const { createHighlighterCore, createOnigurumaEngine } = await import("shiki");
-      const { default: getWasm } = await import("shiki/wasm");
+    void (async () => {
+      try {
+        const { createHighlighterCore, createOnigurumaEngine } = await import("shiki");
+        const { default: getWasm } = await import("shiki/wasm");
 
-      const hl = await createHighlighterCore({
-        engine: createOnigurumaEngine(getWasm),
-        themes: [shikiTheme, tailwindLight, tailwindDark],
-        langs: [
-          LANGUAGES.javascript.src(),
-          LANGUAGES.tsx.src(),
-          LANGUAGES.swift.src(),
-          LANGUAGES.python.src(),
-        ],
-      });
+        const hl = await createHighlighterCore({
+          engine: createOnigurumaEngine(getWasm),
+          themes: [shikiTheme, tailwindLight, tailwindDark],
+          langs: [
+            LANGUAGES.javascript.src(),
+            LANGUAGES.tsx.src(),
+            LANGUAGES.swift.src(),
+            LANGUAGES.python.src(),
+          ],
+        });
 
-      setHighlighter(hl as Highlighter);
-    } catch (err) {
-      console.error("Error initializing Shiki highlighter:", err);
-    }
+        setHighlighter(hl as Highlighter);
+      } catch (err) {
+        console.error("Error initializing Shiki highlighter:", err);
+      }
+    })();
   });
 
   return (

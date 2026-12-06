@@ -41,7 +41,7 @@ export function Switch(props: SwitchProps) {
       <span
         {...api().getThumbProps()}
         class={cn(
-          "pointer-events-none block h-2.5 w-2.5 rounded-full ring-0 shadow-xs transition-transform duration-200",
+          "pointer-events-none block h-2.5 w-2.5 rounded-full shadow-xs ring-0 transition-transform duration-200",
           api().checked ? "translate-x-3 bg-primary-foreground" : "translate-x-0 bg-foreground",
         )}
       />

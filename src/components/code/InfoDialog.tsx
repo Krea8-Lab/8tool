@@ -31,7 +31,7 @@ export function InfoDialog() {
                 href="https://github.com/raycast/ray-so"
                 target="_blank"
                 rel="noopener"
-                class="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+                class="text-foreground underline underline-offset-2 transition-colors hover:text-primary"
               >
                 ray.so
               </a>
@@ -55,7 +55,7 @@ export function InfoDialog() {
                   href="https://github.com/raycast/ray-so"
                   target="_blank"
                   rel="noopener"
-                  class="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+                  class="text-foreground underline underline-offset-2 transition-colors hover:text-primary"
                 >
                   <em>Raycast</em>
                 </a>
@@ -68,7 +68,7 @@ export function InfoDialog() {
                   href="https://github.com/Krea8-Lab"
                   target="_blank"
                   rel="noopener"
-                  class="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+                  class="text-foreground underline underline-offset-2 transition-colors hover:text-primary"
                 >
                   <em>Krea8</em>
                 </a>

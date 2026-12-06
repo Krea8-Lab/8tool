@@ -1,4 +1,5 @@
 import { Dub } from "dub";
+import type { APIHandler } from "filesystem-routing/api";
 import { env } from "~/env";
 
 const dub = new Dub({
@@ -24,8 +25,8 @@ function isAllowedHostname(hostname: string, requestHostname: string) {
   );
 }
 
-export async function GET(event: { request: Request }) {
-  const reqUrl = new URL(event.request.url);
+export const GET: APIHandler = async ({ request }) => {
+  const reqUrl = new URL(request.url);
   const searchParams = reqUrl.searchParams;
   const urlQuery = searchParams.get("url");
   const refQuery = searchParams.get("ref");
@@ -64,4 +65,4 @@ export async function GET(event: { request: Request }) {
   } catch {
     return Response.json({ error: "Unable to shorten this link" }, { status: 500 });
   }
-}
+};

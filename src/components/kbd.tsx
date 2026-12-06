@@ -1,4 +1,5 @@
-import { JSX, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { For } from "solid-js";
 import { cn } from "~/utils/cn";
 
 export function Kbd(props: { children: JSX.Element; size?: "small" | "medium" }) {

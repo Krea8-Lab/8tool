@@ -1,3 +1,4 @@
+import { Portal, type JSX } from "@solidjs/web";
 import * as combobox from "@zag-js/combobox";
 import { normalizeProps, useMachine, type PropTypes } from "@zag-js/solid";
 import { cva } from "class-variance-authority";
@@ -9,9 +10,7 @@ import {
   For,
   createContext,
   useContext,
-  JSX,
 } from "solid-js";
-import { Portal } from "solid-js/web";
 import { ChevronDownIcon, MagnifyingGlassIcon } from "~/components/icons";
 import { cn } from "~/utils/cn";
 
@@ -41,8 +40,12 @@ export interface ComboboxProps<T = any> {
 
 export function Combobox<T = any>(props: ComboboxProps<T>) {
   const [query, setQuery] = createSignal("");
-  const itemToString = props.itemToStringLabel || ((item: any) => item?.name || String(item || ""));
-  const itemToValue = props.itemToValue || ((item: any) => item?.id || String(item || ""));
+  const itemToString = (item: T | null) =>
+    props.itemToStringLabel
+      ? props.itemToStringLabel(item)
+      : (item as any)?.name || String(item || "");
+  const itemToValue = (item: T) =>
+    props.itemToValue ? props.itemToValue(item) : (item as any)?.id || String(item || "");
 
   const collection = createMemo(() =>
     combobox.collection({
@@ -84,7 +87,7 @@ export function Combobox<T = any>(props: ComboboxProps<T>) {
   };
 
   return (
-    <ComboboxContext.Provider
+    <ComboboxContext
       value={{
         api,
         items: () => props.items,
@@ -99,18 +102,18 @@ export function Combobox<T = any>(props: ComboboxProps<T>) {
       <div {...api().getRootProps()} class="relative inline-block w-full">
         {props.children}
       </div>
-    </ComboboxContext.Provider>
+    </ComboboxContext>
   );
 }
 
 const triggerVariants = cva(
-  `flex w-full cursor-pointer border items-center gap-1.5 overflow-hidden rounded-md text-xs font-normal whitespace-nowrap transition-all duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50`,
+  `flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-md border text-xs font-normal whitespace-nowrap transition-all duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50`,
   {
     variants: {
       variant: {
         classic:
-          "bg-secondary text-secondary-foreground border-border shadow-xs hover:bg-secondary/80 hover:border-ring/40 focus-visible:border-ring active:scale-[0.98]",
-        soft: "bg-muted text-foreground border-border shadow-xs hover:bg-muted/80 hover:border-ring/40 focus-visible:border-ring active:scale-[0.98]",
+          "border-border bg-secondary text-secondary-foreground shadow-xs hover:border-ring/40 hover:bg-secondary/80 focus-visible:border-ring active:scale-[0.98]",
+        soft: "border-border bg-muted text-foreground shadow-xs hover:border-ring/40 hover:bg-muted/80 focus-visible:border-ring active:scale-[0.98]",
       },
       size: {
         small: "h-[24px] rounded px-2 text-xs",
@@ -184,7 +187,7 @@ export function ComboboxContent(props: {
           <div
             {...ctx.api().getContentProps()}
             class={cn(
-              "animate-slideDownAndFade z-50 flex max-h-80 min-w-[12rem] flex-col overflow-hidden rounded-md border border-border bg-popover text-popover-foreground p-1 shadow-xl outline-none backdrop-blur-md",
+              "animate-slideDownAndFade z-50 flex max-h-80 min-w-[12rem] flex-col overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-xl backdrop-blur-md outline-none",
               props.class,
             )}
           >

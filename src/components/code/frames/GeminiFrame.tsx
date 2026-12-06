@@ -36,8 +36,8 @@ const GeminiFrame = () => {
                 type="text"
                 value={fileNameAtom()}
                 onInput={(event) => setFileName(event.currentTarget.value)}
-                spellcheck={false}
-                tabIndex={-1}
+                spellcheck="false"
+                tabindex={-1}
                 size={1}
               />
             </div>
@@ -49,8 +49,8 @@ const GeminiFrame = () => {
                 type="text"
                 value={fileNameAtom()}
                 onInput={(event) => setFileName(event.currentTarget.value)}
-                spellcheck={false}
-                tabIndex={-1}
+                spellcheck="false"
+                tabindex={-1}
                 size={1}
               />
               <span>Untitled-1</span>

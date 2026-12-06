@@ -1,16 +1,17 @@
+import type { JSX } from "@solidjs/web";
 import { cva, type VariantProps } from "class-variance-authority";
-import { JSX, splitProps } from "solid-js";
+import { Show, omit } from "solid-js";
 import { cn } from "~/utils/cn";
 
 export const buttonVariants = cva(
-  `inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md text-sm font-medium whitespace-nowrap transition-all duration-150 hover:cursor-default active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50`,
+  `inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md text-sm font-medium whitespace-nowrap transition-all duration-150 hover:cursor-default focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50`,
   {
     variants: {
       variant: {
         primary:
           "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow focus-visible:ring-2 focus-visible:ring-ring",
         secondary:
-          "bg-secondary text-secondary-foreground border border-border shadow-xs hover:bg-secondary/80 hover:border-ring/40 focus-visible:ring-2 focus-visible:ring-ring",
+          "border border-border bg-secondary text-secondary-foreground shadow-xs hover:border-ring/40 hover:bg-secondary/80 focus-visible:ring-2 focus-visible:ring-ring",
         transparent:
           "text-foreground/80 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
       },
@@ -51,7 +52,8 @@ export type ButtonProps = JSX.ButtonHTMLAttributes<HTMLButtonElement> &
   };
 
 export function Button(props: ButtonProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(
+    props,
     "class",
     "variant",
     "size",
@@ -61,35 +63,36 @@ export function Button(props: ButtonProps) {
     "href",
     "target",
     "rel",
-  ]);
+  );
 
   const classes = () =>
     cn(
       buttonVariants({
-        variant: local.variant,
-        size: local.size,
-        iconOnly: local.iconOnly,
+        variant: props.variant,
+        size: props.size,
+        iconOnly: props.iconOnly,
       }),
-      local.class,
+      props.class,
     );
 
-  if (local.href) {
-    return (
+  return (
+    <Show
+      when={props.href}
+      fallback={
+        <button class={classes()} {...others}>
+          {props.children}
+        </button>
+      }
+    >
       <a
-        href={local.href}
-        target={local.target}
-        rel={local.rel}
+        href={props.href}
+        target={props.target}
+        rel={props.rel}
         class={classes()}
         {...(others as JSX.AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
-        {local.children}
+        {props.children}
       </a>
-    );
-  }
-
-  return (
-    <button class={classes()} {...others}>
-      {local.children}
-    </button>
+    </Show>
   );
 }

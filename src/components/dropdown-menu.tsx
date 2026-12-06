@@ -1,7 +1,7 @@
+import { Portal, type JSX } from "@solidjs/web";
 import * as menu from "@zag-js/menu";
 import { normalizeProps, useMachine } from "@zag-js/solid";
-import { createMemo, createUniqueId, Show, createContext, useContext, JSX } from "solid-js";
-import { Portal } from "solid-js/web";
+import { createMemo, createUniqueId, Show, createContext, useContext } from "solid-js";
 import { CircleIcon } from "~/components/icons";
 import { cn } from "~/utils/cn";
 
@@ -11,7 +11,7 @@ interface MenuContextType {
 
 const MenuContext = createContext<MenuContextType>();
 const RadioGroupContext = createContext<{
-  value?: string;
+  value: () => string | undefined;
   onValueChange?: (val: string) => void;
 }>();
 
@@ -32,9 +32,9 @@ export function DropdownMenu(props: {
   const api = createMemo(() => menu.connect(service, normalizeProps));
 
   return (
-    <MenuContext.Provider value={{ api }}>
+    <MenuContext value={{ api }}>
       <div class="relative inline-flex items-center text-left">{props.children}</div>
-    </MenuContext.Provider>
+    </MenuContext>
   );
 }
 
@@ -91,11 +91,12 @@ export function DropdownMenuItem(props: {
   value?: string;
 }) {
   const ctx = useContext(MenuContext);
-  const id = props.value || createUniqueId();
+  const fallbackId = createUniqueId();
+  const id = () => props.value || fallbackId;
 
   return (
     <div
-      {...(ctx ? ctx.api().getItemProps({ value: id, disabled: props.disabled }) : {})}
+      {...(ctx ? ctx.api().getItemProps({ value: id(), disabled: props.disabled }) : {})}
       onClick={(e) => {
         if (!props.disabled) {
           props.onClick?.(e);
@@ -128,9 +129,14 @@ export function DropdownMenuRadioGroup(props: {
   children: JSX.Element;
 }) {
   return (
-    <RadioGroupContext.Provider value={{ value: props.value, onValueChange: props.onValueChange }}>
+    <RadioGroupContext
+      value={{
+        value: () => props.value,
+        onValueChange: (val) => props.onValueChange?.(val),
+      }}
+    >
       <div role="group">{props.children}</div>
-    </RadioGroupContext.Provider>
+    </RadioGroupContext>
   );
 }
 
@@ -142,7 +148,7 @@ export function DropdownMenuRadioItem(props: {
 }) {
   const ctx = useContext(MenuContext);
   const group = useContext(RadioGroupContext);
-  const isChecked = () => group?.value === props.value;
+  const isChecked = () => group?.value() === props.value;
 
   return (
     <div
@@ -158,7 +164,7 @@ export function DropdownMenuRadioItem(props: {
     >
       <span class="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         <Show when={isChecked()}>
-          <CircleIcon class="h-2 w-2 fill-current text-brand" />
+          <CircleIcon class="text-brand h-2 w-2 fill-current" />
         </Show>
       </span>
       {props.children}

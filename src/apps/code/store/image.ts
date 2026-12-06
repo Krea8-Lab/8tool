@@ -1,5 +1,5 @@
+import { isServer } from "@solidjs/web";
 import { createSignal } from "solid-js";
-import { isServer } from "solid-js/web";
 
 export const EXPORT_SIZE_OPTIONS = [2, 4, 6] as const;
 

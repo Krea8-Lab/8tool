@@ -1,8 +1,8 @@
 import path from "node:path";
 
-import { solidStart } from "@solidjs/start/config";
+import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
-import { nitro } from "nitro/vite";
+import { fileRoutes } from "filesystem-routing/vite";
 import solidSvg from "vite-plugin-solid-svg";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
@@ -19,7 +19,7 @@ export default defineConfig({
     bracketSpacing: true,
     arrowParens: "always",
     sortTailwindcss: {
-      stylesheet: "./src/app.css",
+      stylesheet: "./src/index.css",
       functions: ["clsx", "cn", "cva", "twMerge"],
     },
     sortImports: {
@@ -79,12 +79,18 @@ export default defineConfig({
     ],
   },
   plugins: lazyPlugins(() => [
-    solidStart(),
+    solid({
+      start: {
+        middleware: "./src/middleware.ts",
+      },
+      ssr: true,
+      extensions: [".jsx", ".tsx"],
+    }),
+    fileRoutes({ httpMethods: true }),
     solidSvg({
       defaultAsComponent: true,
     }),
     tailwindcss(),
-    nitro(),
   ]),
   resolve: {
     alias: {

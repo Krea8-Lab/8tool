@@ -1,10 +1,10 @@
-import { createSignal, onMount } from "solid-js";
-import { isServer } from "solid-js/web";
+import { isServer } from "@solidjs/web";
+import { createSignal, onSettled } from "solid-js";
 
 export default function usePngClipboardSupported() {
   const [supported, setSupported] = createSignal(false);
 
-  onMount(() => {
+  onSettled(() => {
     if (
       !isServer &&
       window.navigator &&

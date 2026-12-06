@@ -1,8 +1,9 @@
+import type { APIHandler } from "filesystem-routing/api";
 import { PADDING_OPTIONS } from "~/apps/code/store/padding";
 import { THEMES } from "~/apps/code/store/themes";
 import { LANGUAGES } from "~/apps/code/util/languages";
 
-export async function GET() {
+export const GET: APIHandler = async () => {
   const languages = Object.entries(LANGUAGES).map(([key, { src: _src, ...rest }]) => ({
     id: key,
     ...rest,
@@ -15,4 +16,4 @@ export async function GET() {
   const padding = PADDING_OPTIONS;
 
   return Response.json({ languages, themes, padding });
-}
+};

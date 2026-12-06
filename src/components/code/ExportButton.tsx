@@ -1,7 +1,7 @@
+import { Portal } from "@solidjs/web";
 import * as menu from "@zag-js/menu";
 import { normalizeProps, useMachine } from "@zag-js/solid";
-import { createMemo, createSignal, createUniqueId, onMount, Show, For } from "solid-js";
-import { Portal } from "solid-js/web";
+import { createMemo, createSignal, createUniqueId, onSettled, Show, For } from "solid-js";
 import ArrowsExpandingIcon from "~/apps/code/assets/icons/arrows-expanding-16.svg";
 import ChevronDownIcon from "~/apps/code/assets/icons/chevron-down-16.svg";
 import ClipboardIcon from "~/apps/code/assets/icons/clipboard-16.svg";
@@ -196,7 +196,7 @@ export const ExportButton = () => {
   const subApi = createMemo(() => menu.connect(subService, normalizeProps));
 
   // 3. Establish Parent-Child Relationship (Zag.js Nested Menu)
-  onMount(() => {
+  onSettled(() => {
     rootApi().setChild(subService);
     subApi().setParent(rootService);
   });
@@ -232,7 +232,7 @@ export const ExportButton = () => {
     <ButtonGroup>
       <Button onClick={handleExportClick} variant="primary" aria-label="Export as PNG">
         <DownloadIcon class="h-4 w-4" />
-        <span class="sm:block hidden">Export</span>{" "}
+        <span class="hidden sm:block">Export</span>{" "}
         <span class="hidden md:inline-block">Image</span>
       </Button>
       <Button

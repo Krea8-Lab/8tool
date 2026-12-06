@@ -1,4 +1,5 @@
-import { createSignal, createMemo, JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createSignal, createMemo } from "solid-js";
 
 import { showLineNumbersAtom } from "./line-numbers";
 

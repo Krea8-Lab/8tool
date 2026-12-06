@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onMount, onCleanup } from "solid-js";
+import { createEffect, createSignal, onSettled } from "solid-js";
 import { paddingOption, showBackgroundAtom, windowWidthAtom } from "~/apps/code/store";
 import { codeAtom } from "~/apps/code/store/code";
 import { themeDarkModeAtom } from "~/apps/code/store/themes";
@@ -15,7 +15,7 @@ export const ElevenLabsFrame = () => {
   const [isTransitioning, setIsTransitioning] = createSignal(false);
   const numberOfLines = () => Math.max(1, (codeAtom().match(/\n/g) || []).length + 1);
 
-  onMount(() => {
+  onSettled(() => {
     const updateCircleSize = () => {
       if (windowRef) {
         const boxWidth = windowRef.offsetWidth;
@@ -29,24 +29,27 @@ export const ElevenLabsFrame = () => {
     const timeoutId = setTimeout(updateCircleSize, 0);
 
     window.addEventListener("resize", updateCircleSize);
-    onCleanup(() => {
+    return () => {
       window.removeEventListener("resize", updateCircleSize);
       clearTimeout(timeoutId);
-    });
+    };
   });
 
-  createEffect(() => {
-    windowWidthAtom();
-    numberOfLines();
-    paddingOption();
-
-    const startId = setTimeout(() => setIsTransitioning(true), 0);
-    const endId = setTimeout(() => setIsTransitioning(false), 200);
-    onCleanup(() => {
-      clearTimeout(startId);
-      clearTimeout(endId);
-    });
-  });
+  createEffect(
+    () => {
+      windowWidthAtom();
+      numberOfLines();
+      paddingOption();
+    },
+    () => {
+      const startId = setTimeout(() => setIsTransitioning(true), 0);
+      const endId = setTimeout(() => setIsTransitioning(false), 200);
+      return () => {
+        clearTimeout(startId);
+        clearTimeout(endId);
+      };
+    },
+  );
 
   return (
     <div

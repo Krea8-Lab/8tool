@@ -12,7 +12,7 @@ export function Navigation() {
           <span class="group-ease-in group-ease-out hidden text-[15px] font-medium sm:block">
             Code Snippets
           </span>
-          <span class="group-ease-in group-ease-out sm:hidden block">CS</span>
+          <span class="group-ease-in group-ease-out block sm:hidden">CS</span>
         </div>
         <div class="relative z-10 -ml-2 flex items-center gap-[4px]">
           <span class="text-sm">by </span>

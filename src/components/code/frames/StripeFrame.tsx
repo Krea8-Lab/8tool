@@ -1,4 +1,4 @@
-import { createSignal, createEffect } from "solid-js";
+import { createSignal, createEffect, createMemo } from "solid-js";
 import { paddingOption, showBackgroundAtom, windowWidthAtom } from "~/apps/code/store";
 import { code } from "~/apps/code/store/code";
 import { themeDarkModeAtom } from "~/apps/code/store/themes";
@@ -18,38 +18,49 @@ const StripeFrame = () => {
   const [innerWindowWidth, setInnerWindowWidth] = createSignal(0);
   const [frameHeight, setFrameHeight] = createSignal(0);
   const [isTransitioning, setIsTransitioning] = createSignal(false);
-  const numberOfLines = Math.max(1, (code().match(/\n/g) || []).length + 1);
+  const numberOfLines = createMemo(() => Math.max(1, (code().match(/\n/g) || []).length + 1));
 
-  createEffect(() => {
-    const updateDimensions = () => {
-      if (windowRef) {
-        setInnerWindowWidth(windowRef.offsetWidth);
-      }
-      if (frameRef) {
-        setFrameHeight(frameRef.offsetHeight);
-      }
-    };
+  createEffect(
+    () => {
+      windowWidthAtom();
+      numberOfLines();
+      paddingOption();
+      isTransitioning();
+    },
+    () => {
+      const updateDimensions = () => {
+        if (windowRef) {
+          setInnerWindowWidth(windowRef.offsetWidth);
+        }
+        if (frameRef) {
+          setFrameHeight(frameRef.offsetHeight);
+        }
+      };
 
-    updateDimensions();
+      updateDimensions();
 
-    const timeoutId = setTimeout(updateDimensions, 0);
+      const timeoutId = setTimeout(updateDimensions, 0);
 
-    window.addEventListener("resize", updateDimensions);
-    return () => {
-      window.removeEventListener("resize", updateDimensions);
-      clearTimeout(timeoutId);
-    };
-  }, [windowWidthAtom, numberOfLines, paddingOption, isTransitioning]);
+      window.addEventListener("resize", updateDimensions);
+      return () => {
+        window.removeEventListener("resize", updateDimensions);
+        clearTimeout(timeoutId);
+      };
+    },
+  );
 
   // Handle re-trigger when padding has finished changing
-  createEffect(() => {
-    const startId = setTimeout(() => setIsTransitioning(true), 0);
-    const endId = setTimeout(() => setIsTransitioning(false), 200);
-    return () => {
-      clearTimeout(startId);
-      clearTimeout(endId);
-    };
-  }, [paddingOption]);
+  createEffect(
+    () => paddingOption(),
+    () => {
+      const startId = setTimeout(() => setIsTransitioning(true), 0);
+      const endId = setTimeout(() => setIsTransitioning(false), 200);
+      return () => {
+        clearTimeout(startId);
+        clearTimeout(endId);
+      };
+    },
+  );
 
   return (
     <div

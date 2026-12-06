@@ -60,7 +60,7 @@ export const FormatCodeButton = () => {
         "hidden",
         selectedLanguage() &&
           formatterSupportedLanguages.includes(selectedLanguage()!.name) &&
-          "gap-2 inline-flex",
+          "inline-flex gap-2",
       )}
     >
       <WandIcon width={16} height={16} />

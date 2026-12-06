@@ -1,5 +1,5 @@
+import { dynamic } from "@solidjs/web";
 import { createMemo, Show } from "solid-js";
-import { Dynamic } from "solid-js/web";
 import { setPaddingOption } from "~/apps/code/store";
 import { themeAtom, setThemeId, THEMES, unlockedThemesAtom } from "~/apps/code/store/themes";
 import {
@@ -21,6 +21,7 @@ import styles from "./ThemeControl.module.css";
 
 function ThemePreview(props: { theme: any }) {
   const icon = () => props.theme?.icon;
+  const Icon = dynamic(() => icon());
 
   return (
     <Show
@@ -35,7 +36,7 @@ function ThemePreview(props: { theme: any }) {
       }
     >
       <UniqueSvg class={styles.themePreview}>
-        <Dynamic component={icon()} class={styles.logo} />
+        <Icon class={styles.logo} />
       </UniqueSvg>
     </Show>
   );

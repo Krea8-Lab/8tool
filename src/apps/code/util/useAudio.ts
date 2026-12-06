@@ -1,15 +1,12 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
-import { isServer } from "solid-js/web";
+import { isServer } from "@solidjs/web";
+import { createSignal, onSettled } from "solid-js";
 
 const useAudio = (path: string): [() => boolean, () => void] => {
-  if (isServer) {
-    return [() => false, () => {}];
-  }
-
-  const audio = new Audio(`/${path}`);
+  const audio = isServer ? null : new Audio(`/${path}`);
   const [playing, setPlaying] = createSignal(false);
 
   const toggle = () => {
+    if (!audio) return;
     const next = !playing();
     setPlaying(next);
     if (next) {
@@ -19,13 +16,14 @@ const useAudio = (path: string): [() => boolean, () => void] => {
     }
   };
 
-  onMount(() => {
+  onSettled(() => {
+    if (!audio) return;
     const handleEnd = () => setPlaying(false);
     audio.addEventListener("ended", handleEnd);
-    onCleanup(() => {
+    return () => {
       audio.removeEventListener("ended", handleEnd);
       audio.pause();
-    });
+    };
   });
 
   return [playing, toggle];

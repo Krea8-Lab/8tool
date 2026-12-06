@@ -20,7 +20,7 @@ export const Controls = () => {
   // Add Mobile Drawer for controls
   return (
     <>
-      <div class={`sm:hidden fixed bottom-2 left-2`}>
+      <div class={`fixed bottom-2 left-2 sm:hidden`}>
         <Drawer>
           <DrawerTrigger>Controls</DrawerTrigger>
           <DrawerBackdrop />
@@ -44,7 +44,7 @@ export const Controls = () => {
           </DrawerPositioner>
         </Drawer>
       </div>
-      <div class={`sm:flex hidden ${styles.controls}`}>
+      <div class={`hidden sm:flex ${styles.controls}`}>
         <ThemeControl />
         <BackgroundControl />
         <DarkModeControl />

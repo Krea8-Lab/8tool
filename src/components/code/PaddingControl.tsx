@@ -26,7 +26,7 @@ export const PaddingControl = () => {
             <button
               type="button"
               class={styles.toggleGroupItem}
-              aria-checked={paddingOption() === option}
+              aria-checked={paddingOption() === option ? "true" : "false"}
               onClick={() => setPaddingOption(option)}
               role="radio"
               aria-label={`${option}`}
