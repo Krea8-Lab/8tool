@@ -231,3 +231,5 @@ The SolidStart refactoring was verified through:
 2. **SSR & Hydration**: Server-side rendering verified on port 3000 returning valid SolidStart `$HY` hydrated markup.
 3. **API Endpoints**: `/api/config` and `/api/shorten-url` tested and operating as expected.
 4. **Partner Frame Visual Integrity**: All 19 partner frame layouts, backgrounds, SVGs, and syntax palettes verified.
+
+[!Note] To ensure your changes get deployed make commit with message like "[Deploy] ..." rest all commits get pushed on github but no deployments will be made.

@@ -10,22 +10,6 @@ Create beautiful, shareable images of your code with 60+ language grammars, 30+ 
 
 ---
 
-## ⚡ Highlights
-
-- **Fine-Grained Reactivity**: Built with Solid.js 1.9—zero Virtual DOM overhead, surgical DOM updates, and lightning-fast responsiveness.
-- **Modern Meta-Framework**: SolidStart 2.0 with Vite 8 and the Nitro 3 server engine for seamless SSR and edge deployment.
-- **60+ Programming Languages**: Powered by [Shiki](https://shiki.style) with WebAssembly Oniguruma engine for VS Code-grade syntax highlighting and diff support.
-- **30+ Themes & 19 Branded Partner Frames**: Beautiful frame presets including **Vercel, Supabase, Tailwind, Stripe, OpenAI, Gemini, AWS, Clerk, Cloudflare, Resend, Firecrawl, Nuxt**, and more.
-- **Client-Side Code Formatting**:
-  - **Python**: Formatted in-browser with **Ruff** compiled to WebAssembly (`@astral-sh/ruff-wasm-web`).
-  - **JS/TS/JSON/CSS/HTML/Markdown**: Formatted client-side with **Prettier**.
-- **Flexible Canvas Controls**: Toggle dark/light window modes, customizable canvas padding (16–128px), line numbers, and custom gradient/pattern backgrounds.
-- **Multi-Format Export**: Export high-resolution PNGs (1x, 2x), scalable SVGs, or copy directly to your clipboard with tactile audio feedback.
-- **Zero-Backend State Sync**: Full snippet state (code, language, theme, toggles) is encoded bidirectionally in the URL hash for friction-free sharing.
-- **Accessible Primitives**: Dialogs, menus, comboboxes, switches, and tooltips powered by state machines via [Zag.js for Solid](https://zagjs.com).
-
----
-
 ## 🔄 Tech Stack & Migration Architecture
 
 This project is a complete port and architectural migration from the original Next.js 16 (React 19) codebase to the Solid ecosystem:

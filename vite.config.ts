@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import netlify from "@netlify/vite-plugin";
 import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { fileRoutes } from "filesystem-routing/vite";
@@ -85,6 +86,11 @@ export default defineConfig({
       },
       ssr: true,
       extensions: [".jsx", ".tsx"],
+    }),
+    netlify({
+      build: {
+        enabled: true,
+      },
     }),
     fileRoutes({ httpMethods: true }),
     solidSvg({
